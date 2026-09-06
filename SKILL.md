@@ -87,6 +87,12 @@ Use when the rebuild already exists and the work is to check whether it matches 
 
 - Do not let the model freely invent layout details when the source is explicit.
 - A pixel-level claim requires matching frame size, device scale, safe areas, element bounds, typography, imagery, platform glyphs, and visual effects. Structural similarity is not pixel fidelity.
+- Separate structural exploration from high-fidelity delivery. Wireframes, layout studies, and reconstructed page skeletons must be named `Structural Exploration / NOT FINAL` and must never be presented as the completed rebuild.
+- The target operating-system version is part of the design contract. An official UI kit from a different platform version is evidence, not a valid substitute for the target UI kit.
+- Device dimensions, hardware features, and system chrome must describe the same real target. If a normalized screenshot combines a logical viewport with hardware chrome from another device class, record the source scale/crop and resolve the contradiction before claiming pixel fidelity.
+- Final iOS and iPadOS screens must use Apple platform components that match the target OS: the corresponding Apple UI Kit in Figma and native SwiftUI/UIKit controls plus SF Symbols in code. Do not hand-draw the status bar, Dynamic Island, home indicator, tab bar, navigation bar, keyboard, or other system chrome.
+- Final Android screens must use the matching Google Material Design Kit in Figma and Material components plus Material Symbols in code. Do not hand-draw Android system chrome or substitute unrelated icon sets.
+- A project-owned UI kit may replace the platform kit only when it is documented, internally consistent, and explicitly designated as the product's source of truth. Platform-owned system chrome still follows the target platform unless the operating system itself permits customization.
 - Never use Unicode characters, emoji, or an unofficial icon library as a visual substitute for explicit platform icons while claiming pixel fidelity.
 - Separate three modes before implementation: platform-native rebuild, Web approximation, or reference-lock calibration. Do not mix their evidence or quality claims.
 - If the input is mixed fidelity, label it instead of pretending it is fully resolved.
@@ -101,6 +107,8 @@ Use when the rebuild already exists and the work is to check whether it matches 
 
 - Keep a rebuild checklist that a designer can execute manually when direct Figma automation is not available.
 - Separate design-token uncertainty from visible evidence. For example, mark an unknown font as an approximation instead of silently inventing a brand typeface.
+- Put structural studies and final screens in separate named sections. A final section must identify the target platform, OS version, official library name, and source component instances used.
+- Do not mark a Figma screen final while its status bar, tab/navigation bar, home indicator, search field, keyboard, or platform icons are detached approximations when matching official components exist.
 
 ### Web or React
 
@@ -151,6 +159,41 @@ Before publishing a case or its screenshots:
 
 If any gate is unresolved, publish the workflow documentation only and mark the case `local QA` or `revise`.
 
+### Reference privacy layers
+
+Keep reference evidence in explicit layers:
+
+1. `Full source QA`: the original user-supplied screenshot used for exact private comparison. It may also appear as an annotated reference in a public, non-commercial teaching, criticism, or capability-validation case when the user explicitly authorizes publication and the case includes source, rights-holder, purpose, and not-affiliated notices.
+2. `Redacted reference`: an optional lower-risk derivative in which third-party avatars, commercial illustrations, directly reusable app icons, sensitive content, and other higher-risk material are selectively obscured with blur, pixelation, or neutral masks. Preserve ordinary interface text and layout evidence when it is necessary for commentary, comparison, or teaching.
+3. `Original rebuild`: the editable Figma, SwiftUI, Web, or native implementation using original replacement names, copy, avatars, and artwork while preserving the measured layout contract.
+
+Publishing a complete reference screenshot does not authorize extracting or redistributing its embedded artwork, logos, icons, or other third-party assets as a standalone asset pack. Non-commercial intent lowers risk but does not eliminate copyright or trademark considerations.
+
+Every redacted reference must include a nearby disclosure stating that protected content was selectively obscured for copyright, trademark, privacy, or redistribution reasons. Apply the minimum redaction needed for the risk: do not cover entire cards, rows, or screens when obscuring an avatar, illustration, or app icon is sufficient. Redaction must not hide the geometry being tested: preserve visible bounds, aspect ratios, spacing, alignment, safe areas, and system-component positions whenever possible.
+
+For overlays and diffs, divide the frame into two evaluation regions:
+
+- `Geometry/system region`: compare normally and include it in the fidelity verdict.
+- `Masked content region`: exclude pixel color and artwork detail from the numeric verdict, but continue checking the region's bounds, crop frame, spacing, and alignment.
+
+Never describe a masked-content comparison as full-frame pixel identity. Report it as geometry fidelity with content exclusions, and list the exclusions in the case README and verdict.
+
+## Asset source registry
+
+When a rebuild needs icons, status-bar symbols, illustrations, or other vector assets, consult a source registry before drawing a substitute. Classify each source by purpose, platform, format, license, and whether the asset may be redistributed.
+
+| Source type | Preferred use | Verification rule |
+| --- | --- | --- |
+| Apple SF Symbols / Apple UI kits | iOS and macOS system UI | Match the target OS and confirm the symbol renders on the target simulator |
+| Material Symbols / Android UI kits | Android system UI | Match the target Material version and record the license/source |
+| Iconify | Cross-library discovery and SVG export | Record the icon set, author, license, and exact SVG; do not assume every icon has the same license |
+| User-owned SVG or Figma component | Product-specific visuals | Confirm ownership and keep the editable source alongside the rebuild |
+| Public reference screenshot | QA comparison only | Never ship the screenshot as the interface or extract an unlicensed brand asset for publication |
+
+For each selected asset, retain: source URL, collection or icon-set name, asset name, format, license, target platform, local filename, and a redistribution decision. Prefer native platform assets for native UI. Use Iconify for discovery or when the selected set is licensed for the target, not as an automatic replacement for SF Symbols or Material components.
+
+If a browser bookmark audit finds no relevant design sources, report that fact and ask for an exported bookmark file or explicit URLs. Do not infer a personal collection from unrelated bookmarks, browser history, or search results.
+
 ### Pixel-fidelity hard stop
 
 Do not return `pass` when any of these remains:
@@ -158,6 +201,10 @@ Do not return `pass` when any of these remains:
 - source and rebuild dimensions differ
 - any primary edge produces a visible double line in the overlay
 - platform icons are substituted with approximate glyphs
+- structural exploration is presented as the final high-fidelity result
+- the official UI kit is missing, comes from the wrong OS version, or has been replaced by hand-drawn system chrome
+- an iOS/iPadOS implementation draws its own status bar, Dynamic Island, home indicator, or tab/navigation bar instead of using matching Apple components
+- an Android implementation draws its own system bars or navigation components instead of using matching Material components
 - text, icon, or image content is rendered twice
 - a reference image is used as the visual output without being disclosed as reference-lock calibration
 - any full-page, header, navigation, card, or component screenshot is rendered as the delivered interface instead of being rebuilt as code or native components
