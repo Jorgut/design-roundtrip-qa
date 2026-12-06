@@ -42,4 +42,6 @@ See the [TripMind example](../examples/tripmind/README.md) for an initial correc
 
 Apply this check when real UI copy mixes Chinese with Latin letters or numerals. Record the locale, spacing convention, font stack and any protected names or phrases in the design contract. Capture the same copy at the selected wide and narrow widths with the intended fonts and with a representative fallback. Note any changes in glyph scale, line breaks, punctuation alignment, text overflow and control labels. Include increased text size when the layout supports it. Judge line breaks against the agreed copy and layout requirements, and record any impact on task completion in the UX review.
 
-See the [mixed-script fixture](../examples/mixed-script/README.md) for a small browser example.
+Include one real string with mixed text and punctuation. Adjust the container to exercise an actual line break around it, and check the component for overflow even when punctuation stays with its adjacent text. If relying on automatic spacing, check the exact CSS value and compare the rendered result with the documented spacing convention in the target browser. Review a control's text wrap and height even when its horizontal overflow is zero.
+
+See the [mixed-script fixture](../examples/mixed-script/README.md) and [CLReq boundary study](../examples/mixed-script/clreq.md) for browser examples.

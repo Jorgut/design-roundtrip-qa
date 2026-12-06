@@ -14,3 +14,5 @@ Set the browser viewport to 1440 and 390 CSS px. At each width, compare the inte
 Measured in Chrome 158 on macOS. The page and both buttons showed zero horizontal overflow in all four settings. At 390 px and 200% text size, the fallback button reached the available 342 px and its label wrapped. The protected title word stayed together. Exact values depend on the fonts available on the host. Use the agreed design requirements for your own acceptance decision.
 
 For the spacing convention, record the project's rule. Use [W3C Chinese Layout Requirements](https://www.w3.org/TR/clreq/) as a reference for mixed-script spacing and punctuation.
+
+The [CLReq boundary study](clreq.md) checks mixed-script spacing and punctuation at actual line breaks. It records the browser behavior alongside the project acceptance rules.
