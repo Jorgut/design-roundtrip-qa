@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中英混排检查</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #fff; color: #18202b; font-family: sans-serif; }
+  main { width: min(100%, 720px); margin: auto; }
+  section { padding: 16px 0; }
+  section + section { border-top: 1px solid #abb3bb; }
+  h2 { margin: 8px 0 16px; font: 700 2rem/1.35 Arial, sans-serif; }
+  .fallback h2, .fallback button { font-family: "Unavailable Example Font", "Courier New", monospace; }
+  .product { white-space: nowrap; }
+  button { max-width: 100%; font: inherit; padding: 8px 12px; background: #193d67; color: white; border: 0; }
+</style>
+<main>
+  <h1>中英混排检查</h1>
+  <section>
+    <p>默认字体</p>
+    <h2>用 <span class="product" lang="en">TripMind</span> 重新安排 7 天新疆行程。</h2>
+    <button type="button">打开 <span lang="en">TripMind</span> 原型</button>
+  </section>
+  <section class="fallback">
+    <p>模拟字体不可用</p>
+    <h2>用 <span class="product" lang="en">TripMind</span> 重新安排 7 天新疆行程。</h2>
+    <button type="button">打开 <span lang="en">TripMind</span> 原型</button>
+  </section>
+</main>
+</html>

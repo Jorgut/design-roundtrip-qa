@@ -37,3 +37,9 @@ Record the browser and version, mode, locale, motion, data, font availability, a
 Pair each requirement with a measured value or an explicit pass condition before reviewing the diff. Record the affected region, expected and observed values, and classification. Use overlays and diffs to locate drift. Check the outcome of interactive controls separately, even if their selected or focus styles match.
 
 See the [TripMind example](../examples/tripmind/README.md) for an initial correction loop and a repeatable comparison.
+
+## Mixed-script typography
+
+Apply this check when real UI copy mixes Chinese with Latin letters or numerals. Record the locale, spacing convention, font stack and any protected names or phrases in the design contract. Capture the same copy at the selected wide and narrow widths with the intended fonts and with a representative fallback. Note any changes in glyph scale, line breaks, punctuation alignment, text overflow and control labels. Include increased text size when the layout supports it. Judge line breaks against the agreed copy and layout requirements, and record any impact on task completion in the UX review.
+
+See the [mixed-script fixture](../examples/mixed-script/README.md) for a small browser example.
