@@ -17,6 +17,10 @@ Structural exploration and final delivery are separate outputs. Layout skeletons
 
 Replay the [TripMind Web example](examples/tripmind/README.md) for matching desktop and narrow-screen captures, visual comparison, and a keyboard check that verifies the prototype destination.
 
+## Pair it with UX Audit
+
+Use Design Roundtrip QA to verify implementation against a design reference. Add [UX Audit](https://github.com/Jorgut/ux-audit-skill) to assess task completion, accessibility and recovery on the same interface. The [TripMind joint walkthrough](examples/tripmind/joint-acceptance.md) shows how to reuse evidence and report both verdicts.
+
 ## Install
 
 ```bash
