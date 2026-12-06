@@ -115,12 +115,14 @@ Use when the rebuild already exists and the work is to check whether it matches 
 - Translate the design contract into layout primitives such as CSS grid, flexbox, tokens, reusable components, and responsive breakpoints.
 - If the source uses proprietary platform components that cannot be reproduced faithfully on the Web, label the result as a Web approximation. Do not call it an official UI kit implementation.
 - For authorized calibration, cropped source evidence may be used only in separate overlays, diffs, annotations, and asset-preparation work. Never render a reference-lock screenshot layer inside the delivered page or claim it as a rebuild.
-- Use screenshot comparison after implementation when possible, and call out differences by geometry, typography, color, content, and interaction state.
+- Record the comparison target before capture. Use an approved design revision when available. If the current live implementation is the only reference, record its URL and capture date or snapshot revision, and report implementation drift against that baseline.
+- Record why each important layout or interaction choice matters in the existing design contract. Pair that rationale with an observable requirement and its evidence. A photo that needs to keep its subject visible, for example, needs both crop bounds and a focal point by viewport. Mark inferred intent and any unobserved states explicitly.
+- Build a [viewport and state matrix](docs/validation-matrix.md#web-viewport-and-state-matrix) before rendering. Compare matching rows and prove important transitions with their observable outcomes.
 
 ### Visual evidence
 
 - Capture or receive the source screenshot.
-- Capture the rebuilt output at matching viewport, scale, color mode, and device class.
+- Capture the rebuilt output at matching viewport, scale, color mode, and device class. For interactive Web pages, also match capture bounds, scroll anchor, selected state, input and focus, and relevant readiness conditions.
 - Normalize source and rebuild to the same exact pixel dimensions before comparison; browser chrome and device framing must be excluded or measured separately.
 - Record both logical points and source pixel scale. If the supplied screenshot was resized, compare once at the logical target and once at the original crop dimensions or device scale so resampling blur is not misclassified as layout drift.
 - Produce both a 50% alpha overlay and an absolute pixel-difference image. Inspect double edges, duplicated text, crop drift, icon mismatch, and blur/material mismatch.

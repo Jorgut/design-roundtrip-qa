@@ -21,3 +21,19 @@ Use this matrix for each round-trip case. One row represents one target and one 
 ## Do not pass
 
 Mark the row `revise` when the newest code has not produced a fresh rebuild, overlay, and diff. Mark it `rework` when the interface is still a screenshot lock, uses substituted platform icons while claiming native parity, or mixes evidence from different viewport scales.
+
+## Web viewport and state matrix
+
+Use one row per viewport and state combination in scope. Choose widths that exercise a meaningful layout change. Keep the approved reference or baseline revision fixed through the correction loop.
+
+| Viewport CSS px / DPR | State and input | Ready when / screenshot bounds | Observable requirement | Evidence and result |
+| --- | --- | --- | --- | --- |
+| Wide / 1 | Default, fresh page | Target fonts and images settled, top of page | Content hierarchy, alignment, image frame and crop | Source, rebuild, overlay, diff and measured bounds |
+| Narrow / 1 | Default, fresh page | Same settings, fixed scroll offset if the subject is below the fold | Order, wrapping, crop focal point and no horizontal overflow | Same evidence at narrow width |
+| Both widths, separate rows | Keyboard activation of the prototype control | Same scroll anchor and input, expected destination ready | Focus, exposed selection and actual destination agree | Matched screenshots plus keyboard and destination log |
+
+Record the browser and version, mode, locale, motion, data, font availability, and any substitutions that affect the pair. Record a stable scroll offset or anchor and the exact crop for each shot. When a row cannot be reproduced under matching conditions, mark its comparison unverified and record the missing prerequisite.
+
+Pair each requirement with a measured value or an explicit pass condition before reviewing the diff. Record the affected region, expected and observed values, and classification. Use overlays and diffs to locate drift. Check the outcome of interactive controls separately, even if their selected or focus styles match.
+
+See the [TripMind example](../examples/tripmind/README.md) for an initial correction loop and a repeatable comparison.

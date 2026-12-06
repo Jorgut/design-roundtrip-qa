@@ -15,6 +15,8 @@ This skill helps compare and rebuild user-owned or explicitly authorized materia
 
 Structural exploration and final delivery are separate outputs. Layout skeletons are useful for documenting design reasoning, but final iOS/iPadOS work requires the Apple UI Kit and native SwiftUI/UIKit components matching the target OS version. Final Android work requires the matching Material Design Kit, Material components, and Material Symbols. A project-specific UI kit is accepted only when it is a documented source of truth.
 
+Replay the [TripMind Web example](examples/tripmind/README.md) for matching desktop and narrow-screen captures, visual comparison, and a keyboard check that verifies the prototype destination.
+
 ## Install
 
 ```bash
